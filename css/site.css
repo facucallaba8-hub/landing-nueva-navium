@@ -504,7 +504,7 @@
     display: grid;
     max-width: none;
     grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.6fr);
-    align-items: end;
+    align-items: start;
     gap: 60px;
     margin-bottom: 58px;
   }
@@ -763,78 +763,6 @@
     transform: scale(1.035);
   }
 
-  .section--presence {
-    position: relative;
-    overflow: clip;
-    background: var(--navy);
-    color: rgba(255, 255, 255, 0.72);
-  }
-
-  .presence-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 0.82fr) minmax(440px, 1.18fr);
-    align-items: center;
-    gap: clamp(60px, 8vw, 110px);
-  }
-
-  .presence-copy h2 {
-    color: var(--white);
-  }
-
-  .presence-copy > p:not(.eyebrow) {
-    max-width: 570px;
-    margin-top: 28px;
-  }
-
-  .presence-copy ul {
-    display: grid;
-    gap: 12px;
-    margin: 32px 0 38px;
-    list-style: none;
-  }
-
-  .presence-copy li {
-    position: relative;
-    padding-left: 23px;
-  }
-
-  .presence-copy li::before {
-    position: absolute;
-    top: 0.65em;
-    left: 0;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--gold);
-    content: "";
-  }
-
-  .presence-gallery {
-    display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    align-items: end;
-    gap: 18px;
-  }
-
-  .presence-gallery figure {
-    overflow: hidden;
-    border-radius: var(--radius-md);
-  }
-
-  .presence-gallery__large {
-    height: 650px;
-  }
-
-  .presence-gallery figure:not(.presence-gallery__large) {
-    height: 430px;
-  }
-
-  .presence-gallery img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
   .faq-layout {
     display: grid;
     grid-template-columns: minmax(300px, 0.72fr) minmax(0, 1.08fr);
@@ -1090,8 +1018,7 @@
       font-size: 0.78rem;
     }
 
-    .process-layout,
-    .presence-layout {
+    .process-layout {
       grid-template-columns: 1fr 0.85fr;
       gap: 52px;
     }
@@ -1238,7 +1165,6 @@
 
     .section-heading--split,
     .process-layout,
-    .presence-layout,
     .faq-layout {
       grid-template-columns: 1fr;
     }
@@ -1279,10 +1205,6 @@
 
     .case-gallery {
       min-height: 520px;
-    }
-
-    .presence-gallery__large {
-      height: 600px;
     }
 
     .faq-layout {
@@ -1414,18 +1336,6 @@
 
     .case-gallery--two {
       min-height: 420px;
-    }
-
-    .presence-gallery {
-      gap: 8px;
-    }
-
-    .presence-gallery__large {
-      height: 460px;
-    }
-
-    .presence-gallery figure:not(.presence-gallery__large) {
-      height: 320px;
     }
 
     .faq-list summary {
