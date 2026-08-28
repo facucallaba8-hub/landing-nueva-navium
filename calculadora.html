@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Calculadora estimativa | Navium Comex</title>
+  <!-- Tipografías originales/impacto: títulos condensados + cuerpo geométrico -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&amp;f[]=ranade@300,400,500,600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --panel:#eef0f7;
+      --muted:#5e6070;        /* texto secundario */
+      --text:#131936;         /* texto principal */
+      --brand:#131936;
+      --brand-2:#c99a3d;
+      --radius:16px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{scroll-behavior:smooth;padding:0;background:#ffffff;color:var(--text);font-family:"Ranade",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;border-radius:12px}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+    .nav{position:relative;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid #dde8f5}
+    .nav .inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+    .brand h1{font-family:"Gambarino",Georgia,serif;font-size:clamp(18px,3.5vw,24px);margin:0;font-weight:400;color:#131936}
+    .nav .cta{display:flex;gap:12px}
+    .btn{padding:14px 18px;border-radius:12px;font-weight:700;transition:.25s ease;display:inline-flex;align-items:center;gap:10px}
+    .btn.primary{background:var(--brand);color:#fff}
+    .btn.primary:hover{transform:translateY(-1px);filter:saturate(115%)}
+    .btn.ghost{border:1.5px solid #dde8f5;background:#fff;color:#2d4a6e}
+    .btn.ghost:hover{border-color:var(--brand);color:var(--brand);background:#e8f0fd}
+
+    /* HERO */
+    .hero{position:relative}
+    .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 0 40px}
+    .kicker{display:inline-flex;gap:10px;align-items:center;padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.03);color:var(--muted);font-size:13px}
+    .headline{font-family:"Gambarino",Georgia,serif;font-weight:400;font-size:80px;line-height:.95;margin:14px 0 -4px}
+    .headline span{color:var(--brand)}
+    .sub{color:#2d4a6e;font-size:18px;max-width:640px}
+    .proofbar{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0}
+    .proof{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #dde8f5;padding:12px 14px;border-radius:12px}
+    .proof b{color:#fff}
+    .hero-media{position:relative}
+    .hero-media .frame{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08)}
+    .hero-media .badge{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.15);font-size:13px}
+
+    /* BARRA FIJA CTA */
+    .sticky-cta{position:sticky;bottom:14px;z-index:60}
+    .sticky-cta .bar{max-width:980px;margin:0 auto;background:linear-gradient(90deg,#1a1a1f,#121216);border:1px solid rgba(255,255,255,.08);border-radius:20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;padding:12px}
+    .bar .txt{flex:1}
+    .bar .txt strong{color:#fff}
+
+    /* SECCIONES */
+    section{padding:70px 0;border-top:1px solid #dde8f5}
+    h2.section{font-family:"Gambarino",Georgia,serif;font-size:clamp(24px,5vw,44px);margin:0 0 14px;color:#131936;font-weight:400;line-height:1.15}
+    .muted{color:var(--muted)}
+
+    /* GRID 2 */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+
+    /* LISTAS con check */
+    .checklist{display:grid;gap:12px;margin:14px 0 0;padding:0}
+    .checklist li{list-style:none;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #dde8f5;padding:12px 14px;border-radius:12px}
+    .check{min-width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+
+    /* TARJETAS */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:#fff;border:1.5px solid #dde8f5;border-radius:16px;padding:18px}
+    .card h3{margin:0 0 6px}
+
+    /* CALCULADORA (solo UI, integraremos luego lógica) */
+    .calc{background:#fff;border:1.5px solid #dde8f5;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+    .row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    label{font-size:14px;color:#2d4a6e}
+    input,select{width:100%;padding:12px 12px;border-radius:12px;border:1.5px solid #dde8f5;background:#f8faff;color:#0c1f3a}
+    .calc .total{margin-top:16px;padding:14px;border-radius:12px;background:#f0f6ff;border:1.5px solid #dde8f5}
+
+    /* TESTIMONIOS */
+    .testi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .quote{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px}
+
+    /* FAQ */
+    details{background:#fff;border:1.5px solid #dde8f5;border-radius:14px;padding:14px}
+    details+details{margin-top:10px}
+    summary{cursor:pointer;font-weight:700}
+
+    /* FOOTER */
+    footer{padding:44px 0;background:#0c2355;color:rgba(255,255,255,.6)}
+
+    /* RESPONSIVE */
+    /* Ajustes NAV para que no sobresalga */
+.nav {
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.97); /* un poco más sólido */
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.nav .inner {
+  height: auto;          /* que se ajuste al contenido */
+  padding: 10px 0;       /* espacio vertical */
+}
+
+@media (max-width: 720px){
+  .nav .inner {
+    flex-direction: column; /* marca y botones apilados en mobile */
+    gap: 10px;
+    padding: 12px 0;
+  }
+}
+
+    /* --- Mobile tuning extra --- */
+@media (max-width: 720px){
+  .wrap{padding: 0 16px}
+  .hero .grid{gap:18px}
+  .headline{font-size:44px}
+  .sub{font-size:16px}
+  .nav .inner{height:64px}
+  .btn{padding:12px 14px; font-size:14px}
+  .proofbar{gap:10px}
+  .proof{padding:10px 12px}
+  h2.section{font-size:38px}
+}
+
+@media (max-width: 480px){
+  .brand .mark{width:30px; height:30px}
+  .brand h1{font-size:22px}
+  .kicker{font-size:12px; padding:5px 8px}
+  .headline{font-size:36px}
+  .cta{gap:8px; flex-wrap:wrap}
+  .cta .btn{flex:1 1 auto; min-width:160px; justify-content:center}
+  .sticky-cta .bar{flex-direction:column; align-items:stretch}
+  .sticky-cta .bar .btn{width:100%; justify-content:center}
+  h2.section{font-size:32px}
+}
+
+/* Contenedor de media 16:9 (sin Bootstrap) */
+.media{
+  width:min(100%, 680px);          /* ancho “amplio” pero controlado */
+  margin-inline:auto;
+  border-radius:12px;
+  overflow:hidden;
+  background:#f0f6ff;
+  box-shadow: var(--shadow);
+  aspect-ratio: 16 / 9;            /* mantiene proporción sin hacks */
+}
+.media > video{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+/* +++ GUTTERS más amplios en todo el sitio */
+.wrap{
+  padding-inline: clamp(20px, 6vw, 64px); /* más aire lateral, responsive */
+}
+
+/* +++ Limitar ancho de lectura y centrar columnas de texto principales */
+.hero .grid > div:first-child,
+#quien .grid-2 > div:first-child,
+#para-quien .wrap > div,          /* cards ya están centradas dentro de .wrap */
+#servicios .grid-2 > div:first-child,
+#calculadora .grid-2 > div:first-child,
+#testimonios .wrap > div,
+#faq .wrap > div,
+#contacto .grid-2 > div:first-child{
+  max-width: 720px;               /* medida cómoda de lectura */
+  margin-inline: auto;            /* centra el bloque */
+}
+
+/* +++ Ajustes de alineación en mobile/tablet */
+@media (max-width: 980px){
+  /* Centrar títulos, párrafos y CTAs */
+  .hero .grid > div:first-child,
+  section .wrap{
+    text-align: center;
+  }
+
+  /* Centrar barras de prueba, botones y separarlas del borde */
+  .proofbar,
+  .cta{
+    justify-content: center;
+    gap: 12px;
+  }
+
+  /* Mantener listas con check alineadas a la izquierda aun si el contenedor está centrado */
+  .checklist{
+    display: inline-grid;
+    text-align: left;
+  }
+}
+
+/* +++ Un poco más de aire vertical entre bloques de texto y bordes */
+.sub{ 
+  margin-top: 10px;
+  margin-bottom: 18px;
+}
+p.muted{
+  line-height: 1.65;
+  margin: 10px 0 16px;
+}
+
+/* +++ Nav un poquito más contenido y centrado */
+.nav .inner{
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+
+/* Opcional: que imágenes del hero no crezcan más que el contenedor */
+.hero-media .frame img{width:100%; height:auto; display:block}
+
+    @media (max-width:980px){
+      .hero .grid{grid-template-columns:1fr;gap:24px}
+      .headline{font-size:54px}
+      .grid-2{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .testi{grid-template-columns:1fr}
+      .row{grid-template-columns:1fr}
+      .sticky-cta{position:relative}
+    }
+
+  /* === FIX NAV RESPONSIVE === */
+
+/* Estado base (desktop/tablet) */
+.nav {
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.nav .inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:auto;                 /* <- importante */
+  padding:10px 0;
+}
+
+/* Mobile */
+@media (max-width: 720px){
+  .nav .inner{
+    flex-direction: column;    /* apila marca y botones */
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 0;
+    height: auto !important;   /* <- pisa el height:64px previo */
+  }
+
+  /* centramos la marca */
+  .nav .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* CTA a lo ancho y centrada */
+  .nav .cta{
+    width:100%;
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap: wrap;
+  }
+  .nav .cta .btn{
+    flex:1 1 160px;           /* botones fluidos, mínimo 160px */
+    justify-content:center;
+  }
+}
+
+/* 🔧 IMPORTANTE: eliminá/Comentá esta línea vieja si la tenés:
+@media (max-width: 720px){
+  .nav .inner{ height:64px; }  // <- causaba el des-encuadre
+}
+*/
+
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="wrap inner">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+       <h1><a href="index.html">Navium Comex</a></h1>
+      </div>
+      <div class="cta">
+        <a class="btn ghost" href="#calculadora">Calculadora</a>
+        <a class="btn primary" href="https://wa.me/5492215592002" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  
+<!-- CALCULADORA (UI) — mismos estilos -->
+<section id="calculadora">
+  <div class="wrap">
+    <h2 class="section">Calculá el costo de tu importación</h2>
+    <p class="muted">Simulá en minutos el costo <strong>puesto en Argentina</strong>. Ingresá los datos básicos y obtené una estimación para decidir con claridad.</p>
+
+    <div class="calc" id="calc">
+      <!-- Fila 1 -->
+      <div class="row">
+        <div>
+          <label>Producto</label>
+          <input id="prod" placeholder="Ej: Aspiradora 3 en 1" />
+        </div>
+        <div>
+          <label>Precio unitario FOB (USD)</label>
+          <input id="fob" type="number" step="0.01" placeholder="Ej: 25" />
+        </div>
+        <div>
+          <label>Cantidad de unidades</label>
+          <input id="qty" type="number" step="1" placeholder="Ej: 2000" />
+        </div>
+      </div>
+
+      <!-- Fila 2 -->
+      <div class="row">
+        <div>
+          <label>Peso por unidad (kg)</label>
+          <input id="kg" type="number" step="0.01" placeholder="Ej: 0.8" />
+        </div>
+        <div>
+          <label>Dimensiones por unidad (cm) – L x A x H</label>
+          <input id="dim" placeholder="Ej: 30 x 20 x 15" />
+          <small class="muted" id="cbmHint">CBM total estimado: —</small>
+        </div>
+        <div>
+          <label>Arancel de importación (%)</label>
+          <input id="duty" type="number" step="0.1" placeholder="Ej: 35" />
+        </div>
+      </div>
+
+      <!-- Fila 3 -->
+      <div class="row">
+        <div>
+          <label>Valor M³ Marítimo (USD/m³)</label>
+          <input id="usdPerM3" type="number" step="0.01" value="400" disabled title="Valor fijo" />
+        </div>
+       
+        <div>
+          <label>Seguro (%)</label>
+          <input id="ins" type="number" step="0.1" value="1.0" disabled title="Seguro fijo" />
+        </div>
+      </div>
+
+      <!-- Fila 4 -->
+      <div class="row">
+        <div>
+          <label>Tasa Estadística (%)</label>
+          <input id="tasaEst" type="number" step="0.01" value="0.5" disabled />
+        </div>
+        <div>
+          <label>IVA (%)</label>
+          <input id="iva" type="number" step="0.1" value="21" disabled />
+        </div>
+        <div>
+          <label>IVA Adicional (%)</label>
+          <input id="ivaAdic" type="number" step="0.1" value="20" disabled />
+        </div>
+      </div>
+
+      <!-- Fila 5 -->
+      <div class="row">
+        <div>
+          <label>Percepción Ganancias (%)</label>
+          <input id="gan" type="number" step="0.1" value="6" disabled />
+        </div>
+        <div>
+          <label>Ingresos Brutos (%)</label>
+          <input id="iibb" type="number" step="0.1" value="2.5" disabled />
+        </div>
+      </div>
+
+      <!-- Fila 6 -->
+      <div class="row">
+        <div>
+          <label>Despacho de Aduana (USD)</label>
+          <input id="despacho" type="number" step="0.01" value="500" disabled title="Fijo por cliente" />
+        </div>
+        <div>
+          <label>Depósito Fiscal</label>
+          <input id="deposito" type="text" value="—" disabled title="Fijo: USD 800 + IVA" />
+        </div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button id="calcBtn" type="button" class="btn primary" onclick="calcTotal()">Calcular</button>
+        <span class="muted" style="font-size:14px">*Valores estimativos</span>
+      </div>
+
+      <div class="total" id="out">Completá y presioná “Calcular”.</div>
+    </div>
+  </div>
+
+<script>
+  (function(){
+    // --- Utils ---
+    function fmt(n){ return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n||0); }
+    function $(id){ return document.getElementById(id); }
+    function num(id){
+      var el = $(id);
+      if(!el) return 0;
+      var v = (el.value||'').toString().replace(',', '.');
+      var n = parseFloat(v);
+      return isNaN(n)?0:n;
+    }
+    function parseCBMperUnit(dimStr){
+      if(!dimStr) return 0;
+      var clean = dimStr.toLowerCase().replace(/×/g,'x').replace(/\s+/g,'');
+      var parts = clean.split('x').map(function(s){
+        var t = (s||'').replace(',', '.'); 
+        var x = parseFloat(t); 
+        return isNaN(x)?null:x;
+      }).filter(function(v){ return v!==null; });
+      if(parts.length !== 3) return 0;
+      return (parts[0]*parts[1]*parts[2]) / 1000000; // cm³ -> m³
+    }
+    function markInvalid(el, on){
+      if(!el) return;
+      el.style.borderColor = on ? '#dc2626' : 'var(--panel-border, #dde8f5)';
+      el.style.boxShadow   = on ? '0 0 0 2px rgba(255,77,46,.15)' : 'none';
+    }
+
+    // CBM (solo desde dimensiones y cantidad)
+    function computeCBM(){
+      var qty = Math.max(0, Math.floor(num('qty')));
+      var dimVal = $('dim') ? $('dim').value : '';
+      var cbmPerUnit = parseCBMperUnit(dimVal);
+      var cbmTotal = cbmPerUnit * qty;
+
+      var hint = $('cbmHint');
+      if(hint){
+        hint.textContent = 'CBM total estimado: ' + (cbmTotal ? cbmTotal.toFixed(2) : '—') + ' m³';
+      }
+
+      // Depósito fiscal fijo mostrado en input: 800 + IVA (informativo)
+      var depositoAuto = 800;
+      var depoEl = $('deposito');
+      if(depoEl){ depoEl.value = fmt(depositoAuto) + ' + IVA'; }
+
+      return { cbmTotal: cbmTotal, depositoAuto: depositoAuto };
+    }
+
+    // Actualizar CBM en vivo y limpiar marca de error cuando el usuario tipea
+    document.addEventListener('input', function(e){
+      var id = e && e.target ? e.target.id : '';
+      if(['prod','fob','qty','kg','dim','duty'].indexOf(id) !== -1){
+        markInvalid(e.target, false);
+      }
+      if(id==='dim' || id==='qty'){ computeCBM(); }
+    });
+    document.addEventListener('DOMContentLoaded', computeCBM);
+
+    // Validación bloqueante (TODOS los campos editables son obligatorios)
+    function validate(){
+      var errors = [];
+      // limpiar marcas previas
+      ['prod','fob','qty','kg','dim','duty'].forEach(function(id){ markInvalid($(id), false); });
+
+      var prodEl = $('prod'); var prodVal = prodEl ? prodEl.value.trim() : '';
+      var fobEl  = $('fob');  var fobUnit = num('fob');
+      var qtyEl  = $('qty');  var qty     = Math.max(0, Math.floor(num('qty')));
+      var kgEl   = $('kg');   var kg      = num('kg');
+      var dimEl  = $('dim');  var dimVal  = dimEl ? dimEl.value.trim() : '';
+      var dutyEl = $('duty'); var dutyRaw = dutyEl ? dutyEl.value.trim() : '';
+      var dutyPct= num('duty');
+
+      var firstErrorEl = null;
+
+      if(!prodVal){
+        errors.push('Completá el nombre del producto.');
+        markInvalid(prodEl, true); if(!firstErrorEl) firstErrorEl = prodEl;
+      }
+      if(!(fobUnit > 0)){
+        errors.push('Ingresá un FOB unitario mayor a 0.');
+        markInvalid(fobEl, true); if(!firstErrorEl) firstErrorEl = fobEl;
+      }
+      if(!(qty > 0)){
+        errors.push('Ingresá la cantidad de unidades (mayor a 0).');
+        markInvalid(qtyEl, true); if(!firstErrorEl) firstErrorEl = qtyEl;
+      }
+      if(!(kg > 0)){
+        errors.push('Ingresá el peso por unidad (kg) mayor a 0.');
+        markInvalid(kgEl, true); if(!firstErrorEl) firstErrorEl = kgEl;
+      }
+      var cbmPerUnit = parseCBMperUnit(dimVal);
+      if(!(cbmPerUnit > 0)){
+        errors.push('Dimensiones inválidas. Usá el formato "L x A x H" en cm (ej: 30 x 20 x 15).');
+        markInvalid(dimEl, true); if(!firstErrorEl) firstErrorEl = dimEl;
+      }
+      if(dutyRaw === '' || isNaN(dutyPct) || dutyPct < 0 || dutyPct > 100){
+        errors.push('Ingresá el arancel de importación entre 0% y 100%.');
+        markInvalid(dutyEl, true); if(!firstErrorEl) firstErrorEl = dutyEl;
+      }
+
+      // Si hay errores, mostrarlos y bloquear
+      if(errors.length){
+        var out = $('out');
+        if(out){
+          out.innerHTML =
+            '<div class="card" style="border:1px solid rgba(255,77,46,.35);background:#1a1312;color:#fff;border-radius:12px;padding:12px;">'
+          + '<div style="font-weight:700;margin-bottom:6px;">Faltan completar datos</div>'
+          + '<ul style="margin:0;padding-left:18px;line-height:1.5;">'
+          + errors.map(function(e){ return '<li>'+e+'</li>'; }).join('')
+          + '</ul>'
+          + '<div style="font-size:12px;color:#f3b0a5;margin-top:6px;">Completá los campos marcados en rojo para continuar.</div>'
+          + '</div>';
+        }
+        if(firstErrorEl && typeof firstErrorEl.focus === 'function'){ firstErrorEl.focus(); }
+        return false;
+      }
+      return true;
+    }
+
+    // -------- Cálculo principal -----------
+    function calculate(){
+      if(!validate()) return;
+
+      var prod    = ($('prod') ? $('prod').value : '').trim();
+      var fobUnit = num('fob');
+      var qty     = Math.max(0, Math.floor(num('qty')));
+
+      var dutyPct    = num('duty')/100;
+
+      // Fijos (bloqueados)
+      var usdPerM3   = $('usdPerM3') ? num('usdPerM3') : 400;
+      var insPct     = $('ins') ? num('ins')/100 : 0.01;
+      var tasaEstPct = $('tasaEst') ? num('tasaEst')/100 : 0.005;
+      var ivaPct     = $('iva') ? num('iva')/100 : 0.21;
+      var ivaAdicPct = $('ivaAdic') ? num('ivaAdic')/100 : 0.20;
+      var ganPct     = $('gan') ? num('gan')/100 : 0.06;
+      var iibbPct    = $('iibb') ? num('iibb')/100 : 0.025;
+
+      var despacho   = $('despacho') ? num('despacho') : 500;
+
+      var res = computeCBM();
+      var cbmTotal = res.cbmTotal;
+      /* NUEVO: mínimo cotizable 1 m³ (si qty=1 o si cbm<1, se usa 1) */
+      var cbmCotizable = Math.max(1, cbmTotal);
+
+      // Bases
+      var fobTotal  = fobUnit * qty;
+      // NUEVO: flete usa CBM COTIZABLE
+      var freight   = usdPerM3 * cbmCotizable;
+      var insurance = (fobTotal + freight) * insPct;
+
+      // CIF
+      var cif = fobTotal + freight + insurance;
+
+      // Impuestos sobre CIF
+      var di      = cif * dutyPct;
+      var tasaEst = cif * tasaEstPct;
+
+      // Base IVA (CIF + DI + Tasa)
+      var baseIVA = cif + di + tasaEst;
+
+      // IVA/Percepciones (informativos, no se descuentan)
+      var iva21   = baseIVA * ivaPct;
+      var ivaAdic = baseIVA * ivaAdicPct;
+      var gan     = baseIVA * ganPct;
+      var iibb    = baseIVA * iibbPct;
+
+      // Subtotal CIF + Aranceles
+      var subtotalCIFAranceles = baseIVA + iva21 + ivaAdic + gan + iibb;
+
+      // Costos locales (bases)
+      var depositoAuto = res.depositoAuto;
+      var costosLocales = despacho + depositoAuto;
+
+      // IVA 21% servicios (informativo)
+      var ivaServiciosDepo = depositoAuto * ivaPct;
+      var ivaServiciosDesp = despacho * ivaPct;
+      var ivaServicios = ivaServiciosDepo + ivaServiciosDesp;
+
+      var subtotalPrevio = subtotalCIFAranceles + costosLocales;
+      var total = subtotalPrevio + ivaServicios;
+
+      // Per-unidad
+      var unitTotal = qty > 0 ? (total / qty) : 0;
+
+      // Pills (visual)
+      var pillNR = '<span style="font-size:11px;padding:2px 8px;border:1px solid #e5e7eb;border-radius:9999px;margin-left:6px;">No recuperable</span>';
+      var pillR  = '<span style="font-size:11px;padding:2px 8px;border:1px solid #d1fae5;background:#ecfdf5;color:#000;border-radius:9999px;margin-left:6px;">Recuperable</span>';
+      var pillC  = '<span style="font-size:11px;padding:2px 8px;border:1px solid #e0e7ff;background:#eef2ff;color:#000;border-radius:9999px;margin-left:6px;">Crédito</span>';
+
+      var out = $('out');
+      if(!out) return;
+      out.innerHTML =
+        '<div class="card">' +
+          '<div style="font-weight:700; font-size:16px; margin-bottom:8px;">Transporte Marítimo ' + (prod ? '— '+prod : '') + '</div>' +
+
+          '<div style="display:grid;grid-template-columns:1fr auto;gap:8px;border-top:1px solid #f0f0f0;padding-top:10px;">' +
+            '<div>Valor Mercadería FOB</div><div style="text-align:right">' + fmt(fobTotal) + '</div>' +
+            '<div>CBM Total (estimado)</div><div style="text-align:right">' + (cbmTotal ? cbmTotal.toFixed(2) : '—') + '</div>' +
+            '<div>CBM cotizable (mín. 1 m³)</div><div style="text-align:right">' + cbmCotizable.toFixed(2) + '</div>' +
+            '<div>Valor M³ Marítimo</div><div style="text-align:right">' + fmt(usdPerM3) + '</div>' +
+            '<div><strong>Costo del Flete Internacional</strong></div><div style="text-align:right"><strong>' + fmt(freight) + '</strong></div>' +
+            '<div>Costo del Seguro 1%</div><div style="text-align:right">' + fmt(insurance) + '</div>' +
+
+            '<div style="grid-column:1 / -1; height:8px;"></div>' +
+
+            '<div><strong>Base Imponible CIF</strong></div><div style="text-align:right"><strong>' + fmt(cif) + '</strong></div>' +
+            '<div>Derecho de Importación</div><div style="text-align:right">' + fmt(di) + '</div>' +
+            '<div>Tasa de Estadística 0.50%</div><div style="text-align:right">' + fmt(tasaEst) + '</div>' +
+
+            '<div><strong>Base Imponible IVA</strong></div><div style="text-align:right"><strong>' + fmt(baseIVA) + '</strong></div>' +
+            '<div>IVA 21%</div><div style="text-align:right">' + fmt(iva21) + '</div>' +
+            '<div>IVA adicional 20%</div><div style="text-align:right">' + fmt(ivaAdic) + '</div>' +
+            '<div>Percepción Ganancias 6%</div><div style="text-align:right">' + fmt(gan) + '</div>' +
+            '<div>Ingresos Brutos 2.5%</div><div style="text-align:right">' + fmt(iibb) + '</div>' +
+
+            '<div><strong>Subtotal CIF + Aranceles</strong></div><div style="text-align:right"><strong>' + fmt(subtotalCIFAranceles) + '</strong></div>' +
+
+            '<div>Depósito Fiscal 0–10 m³</div><div style="text-align:right">' + fmt(depositoAuto) + '</div>' +
+            '<div>Despacho de Aduana (fijo)</div><div style="text-align:right">' + fmt(despacho) + '</div>' +
+
+            '<div><strong>Subtotal</strong></div><div style="text-align:right"><strong>' + fmt(subtotalPrevio) + '</strong></div>' +
+
+            '<div>IVA 21% Depósito Fiscal</div><div style="text-align:right">' + fmt(ivaServiciosDepo) + '</div>' +
+            '<div>IVA 21% Despacho</div><div style="text-align:right">' + fmt(ivaServiciosDesp) + '</div>' +
+
+            '<div style="grid-column:1 / -1; height:8px;"></div>' +
+
+            '<div style="font-size:18px; font-weight:700;">Total</div>' +
+            '<div style="text-align:right; font-size:18px; font-weight:700;">' + fmt(total) + '</div>' +
+          '</div>' +
+
+          // Desglose (informativo)
+          '<div style="margin-top:14px;">' +
+            '<div style="font-weight:600; margin-bottom:6px;">Detalle de Impuestos</div>' +
+            '<div style="display:grid; grid-template-columns:1fr auto; gap:6px;">' +
+              '<div>Derecho de Importación ' + pillNR + '</div><div style="text-align:right">' + fmt(di) + '</div>' +
+              '<div>Tasa de Estadística 0.50% ' + pillNR + '</div><div style="text-align:right">' + fmt(tasaEst) + '</div>' +
+              '<div>IVA 21% ' + pillR + '</div><div style="text-align:right">' + fmt(iva21) + '</div>' +
+              '<div>IVA Adicional 20% ' + pillC + '</div><div style="text-align:right">' + fmt(ivaAdic) + '</div>' +
+              '<div>Percepción Ganancias 6%</div><div style="text-align:right">' + fmt(gan) + '</div>' +
+              '<div>Ingresos Brutos 2.5%</div><div style="text-align:right">' + fmt(iibb) + '</div>' +
+              '<div>IVA 21% Depósito Fiscal ' + pillC + '</div><div style="text-align:right">' + fmt(ivaServiciosDepo) + '</div>' +
+              '<div>IVA 21% Despacho ' + pillC + '</div><div style="text-align:right">' + fmt(ivaServiciosDesp) + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          // Precio por unidad (sin netear créditos)
+          '<div style="margin-top:16px;padding:12px;border:1px dashed #e5e7eb;border-radius:12px;background:#fafafa;color:#000;">' +
+            '<div style="font-weight:700; margin-bottom:8px;color:#000;">Precio por unidad</div>' +
+            '<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;color:#000;">' +
+              '<div>A pagar hoy / unidad</div><div style="text-align:right;font-weight:700;color:#000;">' + fmt(unitTotal) + '</div>' +
+            '</div>' +
+            '<div style="font-size:12px; margin-top:6px; line-height:1.4; color:#000;">' +
+              '• Para cotización de flete se aplica <strong>mínimo 1 m³</strong> (CBM cotizable), aunque el CBM total estimado sea menor.' +
+            '</div>' +
+          '</div>' +
+
+          '<div style="margin-top:10px; font-size:12px; color:#000;">' +
+            '* CBM desde dimensiones (L×A×H) × cantidad. Depósito fiscal: USD 800 + IVA. Valores orientativos sujetos a NCM y normativa vigente.' +
+          '</div>' +
+        '</div>';
+    }
+
+    // Bind + export
+    var btn = $('calcBtn');
+    if(btn) btn.addEventListener('click', calculate);
+    window.calcTotal = calculate; // soporte para onclick
+  })();
+</script>
+
+
+</section>
+    <!-- CTA ESTIMATIVO (dentro de #calculadora, debajo de .calc) --> <div class="wrap grid-2" style="margin-top:18px"> <div> <h2 class="section">Cálculo estimativo para iniciar</h2> <p class="muted">Los valores calculados son <strong>de referencia</strong> para ayudarte a decidir e <strong>iniciar el proceso de importación</strong>. El total puede variar según el <strong>NCM</strong> definitivo, aranceles y percepciones vigentes, volumetría (CBM), naviera y seguro.</p> <p class="muted">Al confirmar tu caso, ajustamos los números con <strong>cotizaciones reales</strong> (flete, seguros y tasas) y te informamos la próxima ventana de salida.</p> <div class="cta" style="margin-top:10px"> <a class="btn primary" href="https://wa.me/5492215592002" target="_blank" rel="noopener">Solicitar costeo real</a> <a class="btn ghost" href="#calculadora">Volver a la calculadora</a> </div> </div> <div style="width:100%;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(19,25,54,.13);"><video autoplay muted loop playsinline preload="metadata" style="width:100%;height:auto;display:block;border-radius:0;" aria-label="Equipo en China preparando embarques"><source src="assets/operations/carga.mp4" type="video/mp4"/>Tu navegador no soporta video HTML5.</video></div> </div> </section>
+
+
+  <footer>
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+        <div class="muted">© <span id="year"></span> Navium Comex • Argentina</div>
+        <div class="muted">Política de privacidad • Términos</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
