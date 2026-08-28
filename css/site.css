@@ -284,12 +284,12 @@
     border-color: var(--navy);
   }
 
-  .button--gold {
-    background: var(--gold);
+  .button--light {
+    background: var(--white);
     color: var(--navy);
   }
 
-  .button--gold:hover {
+  .button--light:hover {
     background: var(--gold-light);
   }
 
