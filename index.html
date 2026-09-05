@@ -25,7 +25,7 @@
 
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preload" as="image" href="assets/brand/navium-logo.webp">
-  <link rel="preload" as="image" href="assets/brand/port-hero.webp">
+  <link rel="preload" as="image" href="assets/brand/hero-ship-poster.jpg">
   <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&amp;f[]=ranade@300,400,500,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 
@@ -84,8 +84,13 @@
   </header>
 
   <main id="contenido">
-    <section class="hero" id="inicio">
+    <section class="hero hero--bright" id="inicio">
       <div class="hero__scene" aria-hidden="true"></div>
+      <video class="hero__video" data-hero-video
+             data-src="assets/brand/hero-ship.mp4"
+             poster="assets/brand/hero-ship-poster.jpg"
+             muted loop playsinline preload="none"
+             aria-hidden="true" tabindex="-1"></video>
       <div class="hero__wash" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__copy" data-reveal>
@@ -582,5 +587,9 @@
   </a>
 
   <script src="js/site.js" defer></script>
+  <!-- Version shader WebGL sobre foto fija: js/hero-ocean.js (se conserva en disco).
+       Para volver a ella, restaurar el <canvas data-hero-ocean> en el hero y cambiar
+       esta linea por: <script src="js/hero-ocean.js?v=2" defer></script> -->
+  <script src="js/hero-video.js" defer></script>
 </body>
 </html>

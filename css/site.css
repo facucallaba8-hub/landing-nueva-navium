@@ -1670,3 +1670,165 @@
     }
   }
 }
+
+/* ------------------------------------------------------------------
+   HERO LUMINOSO: fotografía original y agua animada en una capa WebGL.
+   La fotografía CSS permanece como respaldo si no hay aceleración gráfica.
+   Para volver al hero oscuro: sacar la clase "hero--bright" del
+   <section> en index.html. Este bloque queda inerte.
+   ------------------------------------------------------------------ */
+@layer components {
+  .hero--bright {
+    background: #cfe0ec;
+    color: rgba(19, 25, 54, 0.78);
+    /* El dorado de marca da 2.34:1 sobre este fondo claro (falla WCAG AA).
+       Dos tonos mas oscuros, uno por umbral: 4.5:1 texto chico, 3:1 titular. */
+    --gold-on-light: #8a6420;        /* 4.87:1 */
+    --gold-on-light-lg: #966d22;     /* mas oscuro: el velo bajo dejo al #a87f2a en 2.67:1 */
+  }
+
+  .hero--bright .eyebrow--gold {
+    color: var(--gold-on-light);
+  }
+
+  .hero--bright .proof-list__mark {
+    border-color: var(--gold-on-light);
+  }
+
+  .hero--bright .proof-list__mark::after {
+    border-color: var(--gold-on-light);
+  }
+
+  .hero--bright .hero__scene {
+    background-image: url("../assets/brand/hero-ship-poster.jpg");
+    transform: scale(1.025);
+    filter: saturate(1.06) contrast(1.02) brightness(1.04);
+  }
+
+  /* Velo claro: mantiene legible el texto oscuro sobre la foto. */
+  .hero--bright .hero__wash {
+    background:
+      linear-gradient(100deg, rgba(250, 249, 246, 0.88) 0%, rgba(250, 249, 246, 0.74) 38%, rgba(250, 249, 246, 0.05) 72%, rgba(250, 249, 246, 0) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, transparent 26%, rgba(207, 224, 236, 0.14) 100%);
+  }
+
+  .hero--bright h1,
+  .hero--bright h1 em {
+    color: var(--navy);
+  }
+
+  .hero--bright h1 em {
+    color: var(--gold-on-light-lg);
+  }
+
+  .hero--bright .hero__lead {
+    color: rgba(19, 25, 54, 0.72);
+  }
+
+  .hero--bright .proof-list {
+    color: rgba(19, 25, 54, 0.8);
+  }
+
+  .hero--bright .button--light {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .hero--bright .button--light:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .hero--bright .button--outline-light {
+    border-color: rgba(19, 25, 54, 0.28);
+    color: var(--navy);
+  }
+
+  .hero--bright .button--outline-light:hover {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .hero--bright .service-ribbon {
+    border-color: rgba(19, 25, 54, 0.14);
+    background: rgba(255, 255, 255, 0.62);
+  }
+
+  .hero--bright .service-ribbon span {
+    color: rgba(19, 25, 54, 0.82);
+  }
+
+  .hero--bright .service-ribbon span + span {
+    border-left-color: rgba(19, 25, 54, 0.12);
+  }
+
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms ease;
+  }
+
+  .hero__video.is-ready {
+    opacity: 1;
+  }
+
+  .hero__ocean {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    filter: saturate(1.06) contrast(1.02) brightness(1.04);
+  }
+
+  .hero__ocean.is-ready {
+    opacity: 1;
+  }
+
+  .hero__motion-controls {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    padding-block: 12px;
+  }
+
+  .hero__motion-toggle {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid rgba(19, 25, 54, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--navy);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .hero__motion-toggle:hover {
+    background: var(--white);
+  }
+
+  .hero__motion-toggle:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 4px;
+  }
+
+  .hero__motion-toggle[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 699px) {
+    .hero--bright .hero__scene {
+      background-position: 68% center;
+    }
+  }
+}
